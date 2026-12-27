@@ -1,0 +1,106 @@
+@import "tailwindcss";
+body {
+  background: #f6f5ee;
+  color: #1d3e32;
+  font: 16px/1.5 system-ui;
+}
+button,
+summary,
+.chip {
+  cursor: pointer;
+}
+button:disabled {
+  cursor: default;
+  opacity: 0.45;
+}
+.logo,
+.primary {
+  color: white;
+  background: #20523e;
+  border-radius: 14px;
+  padding: 12px;
+}
+.logo {
+  background: #e65826;
+}
+.primary:hover {
+  background: #133629;
+}
+.panel {
+  background: white;
+  border-radius: 26px;
+  padding: clamp(16px, 2.5vw, 32px);
+  border: 1px solid #e8e7dd;
+  min-width: 0;
+}
+small,
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+small {
+  color: #b94419;
+  font-weight: 700;
+  letter-spacing: 2px;
+  font-size: 11px;
+}
+.chip {
+  border: 1px solid #dedfd2;
+  background: white;
+  border-radius: 50px;
+  padding: 9px 14px;
+  font-size: 14px;
+}
+.chip:hover {
+  background: #fff3e5;
+}
+h1 {
+  font: normal clamp(42px, 5.5vw, 78px)/1 Georgia;
+  letter-spacing: -0.055em;
+  margin: 22px 0;
+}
+h1 i {
+  color: #d65120;
+}
+h2 {
+  font-size: 23px;
+  font-weight: 650;
+  letter-spacing: -0.04em;
+}
+p,
+label {
+  color: #597064;
+  font-size: 14px;
+}
+input:not([type="checkbox"]),
+select {
+  display: block;
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #dfe1da;
+  border-radius: 12px;
+}
+.bubble {
+  white-space: pre-line;
+  margin: 14px 0;
+  background: #f4f4eb;
+  border-radius: 18px;
+  padding: 14px;
+  width: fit-content;
+  max-width: 88%;
+  overflow-wrap: anywhere;
+}
+.mine {
+  margin-left: auto;
+  background: #20523e;
+  color: white;
+}
+details {
+  font: 13px/1.9 monospace;
+  color: #557464;
+  overflow-wrap: anywhere;
+}
+summary {
+  text-transform: capitalize;
+}

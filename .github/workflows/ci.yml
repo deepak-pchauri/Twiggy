@@ -1,0 +1,45 @@
+name: Check Twiggy
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  integration:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: twiggy-genie
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_PASSWORD: test-only
+        ports: ["5432:5432"]
+        options: --health-cmd="pg_isready" --health-interval=5s --health-retries=10
+    env:
+      DATABASE_URL: postgresql+psycopg://postgres:test-only@127.0.0.1:5432/postgres
+      MCP_URL: http://127.0.0.1:8001/mcp
+      API_URL: http://127.0.0.1:8100
+      JWT_SECRET: test-only-ci-key-never-use-in-production
+      POSTGRES_PASSWORD: test-only
+      WORD_DELAY: "0"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - run: pip install -r requirements.lock
+      - run: npm ci && npm test && npm run build
+        working-directory: twiggy-genie/frontend
+      - run: docker compose config --quiet
+      - run: |
+          alembic upgrade head
+          python -m backend.app.db
+          uvicorn backend.app.main:app --port 8100 &
+          uvicorn mcp_server.server:app --port 8001 &
+          curl --retry 15 --retry-connrefused --retry-delay 1 -fsS "$API_URL/api/options"
+          python -m pytest -q
+          python -m evals.run
+          python -c "import json; s=json.load(open('evals/reports/latest.json'))['summary']; assert s['passed']>=35 and not s['violations']"

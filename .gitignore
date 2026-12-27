@@ -1,0 +1,47 @@
+.venv/
+.env
+.env.*
+!.env.example
+__pycache__/
+*.pyc
+.pytest_cache/
+node_modules/
+dist/
+*.log
+.DS_Store
+*.pem
+*.db
+
+# Local development and private configuration
+.venv*/
+venv/
+.envrc
+.aws/
+*.key
+*.p12
+*.pfx
+*.sqlite*
+*.db-*
+*.sql.gz
+*.dump
+*.local
+.pgpass
+.vscode/
+.idea/
+*.swp
+
+# Test output and caches
+.coverage*
+coverage/
+htmlcov/
+.mypy_cache/
+.ruff_cache/
+.vite/
+*.tsbuildinfo
+test-results/
+playwright-report/
+
+# Original download and machine-specific PostgreSQL launcher.
+# Portable seed data lives in twiggy-genie/data/.
+/twiggy_genie_v1/
+/twiggy-genie/scripts/local-db.sh
